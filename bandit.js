@@ -77,6 +77,11 @@
   }
 
   function makePolicy(id, next) {
+    if (!POLICIES.some(policy => policy.id === id)) {
+      // Objects may have throwing or non-callable toString, and symbols reject implicit coercion.
+      const label = id !== null && (typeof id === "object" || typeof id === "function") ? typeof id : String(id);
+      throw new RangeError(`Unknown policy: ${label}`);
+    }
     const counts = zeros(size), wins = zeros(size);
     const inverse = Array.from({ length: size }, () =>
       Array.from({ length: D }, (_, i) => Array.from({ length: D }, (_, j) => Number(i === j))));
@@ -121,6 +126,9 @@
   }
 
   function makeRun(seed, ids = POLICIES.map(p => p.id)) {
+    // Spreading turns sparse holes into undefined so map() cannot skip validating them.
+    ids = [...ids];
+    if (new Set(ids).size !== ids.length) throw new RangeError("Policy IDs must be unique");
     const nextCustomer = makeEnvironment(seed);
     const entries = Object.fromEntries(ids.map(id => [id, {
       policy: makePolicy(id, rng(seed ^ Math.imul(POLICIES.findIndex(p => p.id === id) + 1, 0x9E3779B9))),
