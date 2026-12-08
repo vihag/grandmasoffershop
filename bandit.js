@@ -77,6 +77,7 @@
   }
 
   function makePolicy(id, next) {
+    if (!POLICIES.some(policy => policy.id === id)) throw new RangeError(`Unknown policy: ${id}`);
     const counts = zeros(size), wins = zeros(size);
     const inverse = Array.from({ length: size }, () =>
       Array.from({ length: D }, (_, i) => Array.from({ length: D }, (_, j) => Number(i === j))));
@@ -121,6 +122,7 @@
   }
 
   function makeRun(seed, ids = POLICIES.map(p => p.id)) {
+    if (new Set(ids).size !== ids.length) throw new RangeError("Policy IDs must be unique");
     const nextCustomer = makeEnvironment(seed);
     const entries = Object.fromEntries(ids.map(id => [id, {
       policy: makePolicy(id, rng(seed ^ Math.imul(POLICIES.findIndex(p => p.id === id) + 1, 0x9E3779B9))),

@@ -7,6 +7,50 @@ const report = typeof print === "function" ? print : console.log;
 let passed = 0;
 function test(name, check) { check(); passed++; report(`ok ${passed} - ${name}`); }
 
+test("Unknown policy IDs fail before any random draws or simulation steps", () => {
+  for (const id of ["contex", "", undefined, "toString"]) {
+    let draws = 0, error;
+    try { makePolicy(id, () => { draws++; return 0; }); } catch (caught) { error = caught; }
+    assert(error instanceof RangeError && error.message === `Unknown policy: ${id}`);
+    equal(draws, 0);
+    error = null;
+    try { makeRun(42, ["random", id]); } catch (caught) { error = caught; }
+    assert(error instanceof RangeError && error.message === `Unknown policy: ${id}`);
+  }
+});
+
+test("Duplicate policy IDs cannot silently collapse comparison entries", () => {
+  for (const ids of [["random", "random"], ["context", "random", "context"]]) {
+    let error;
+    try { makeRun(42, ids); } catch (caught) { error = caught; }
+    assert(error instanceof RangeError && error.message === "Policy IDs must be unique");
+  }
+});
+
+test("Valid subsets and reordered policies preserve each policy's seeded history", () => {
+  const ids = POLICIES.map(policy => policy.id);
+  const runs = [makeRun(42), makeRun(42, [...ids].reverse()), makeRun(42, ["context", "random"])];
+  for (let t = 0; t < 100; t++) {
+    runs.forEach(run => run.step());
+    for (const run of runs.slice(1)) {
+      equal(run.shopper, runs[0].shopper);
+      for (const [id, entry] of Object.entries(run.entries)) {
+        const expected = runs[0].entries[id];
+        equal(entry.last, expected.last);
+        equal(entry.purchases, expected.purchases);
+        equal(entry.regret, expected.regret);
+        equal(entry.policy.counts, expected.policy.counts);
+        equal(entry.policy.wins, expected.policy.wins);
+        equal(entry.policy.coefficients(), expected.policy.coefficients());
+      }
+    }
+  }
+  const empty = makeRun(42, []);
+  empty.step();
+  equal(empty.round, 1);
+  equal(empty.entries, {});
+});
+
 test("RFM changes the best offer; probabilities stay in range at every extreme", () => {
   const winners = new Set();
   for (const r of [-1, 1]) for (const f of [-1, 1]) for (const m of [-1, 1]) {

@@ -20,7 +20,9 @@ Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The app needs no build, p
 
 ## The actual policies and training code
 
-`bandit.js` defines the synthetic environment (`makeEnvironment`, lines 37–52), the four learning strategies and random baseline (`makePolicy`, lines 79–121), and the experiment loop (`makeRun`, lines 123–146). `app.js` renders their current state. `experiments.js` uses the same simulation engine as the browser.
+`bandit.js` defines the synthetic environment (`makeEnvironment`), the four learning strategies and random baseline (`makePolicy`), and the experiment loop (`makeRun`). `app.js` renders their current state. `experiments.js` uses the same simulation engine as the browser.
+
+When using the engine directly, policy IDs are `epsilon`, `ucb`, `thompson`, `context`, and `random`. `makePolicy(id, next)` and `makeRun(seed, ids)` throw a `RangeError` for unknown IDs rather than silently running a different strategy. `makeRun` also rejects duplicate IDs, which would otherwise collapse into one comparison entry. Valid subsets and ordering keep each policy's seeded stream unchanged; omitting `ids` runs all five policies.
 
 | Policy | Action rule and update |
 | --- | --- |
@@ -83,7 +85,7 @@ JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc
 
 ## Validation
 
-- **8 numerical checks passed:** synthetic bounds and preference differences, seed replay, both ε-Greedy branches, UCB1 exploration, analytical Beta moments, LinUCB coefficients and context-sensitive learning, uniform random, and paired chosen-action feedback and regret accounting.
+- **11 numerical and simulation checks:** policy-ID validation, duplicate comparison rejection, subset and ordering replay, synthetic bounds and preference differences, seed replay, both ε-Greedy branches, UCB1 exploration, analytical Beta moments, LinUCB coefficients and context-sensitive learning, uniform random, and paired chosen-action feedback and regret accounting.
 - Independent audit found no leakage or scripted decisions. An independent matrix solver matched **20,000 LinUCB decisions**.
 - **25 Chromium DOM checks passed** with no uncaught errors. The checks covered rounds, playback, fast-forward, reset and seed changes, mode switching, the scoreboard and separate regret, live weights, the actual source link, and no horizontal overflow at 1,280 and 360 px. `browser-check.js` can be run in DevTools on a fresh locally served app.
 - Browser automation executed DOM events in the Factory Chromium pane. The pane was hidden, so it rejected both simulated physical mouse input and screenshot capture. The DOM checks do not cover pointer hit testing or a complete assistive-technology audit.
