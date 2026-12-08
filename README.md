@@ -81,6 +81,19 @@ JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc
 "$JSC" bandit.js experiments.js -- --summary
 ```
 
+## Droid hooks
+
+`.factory/hooks.json` registers project hooks that Factory Droid runs automatically. The scripts live in `.factory/hooks/` (Python 3, no network) and each appends one line to `.factory/hooks/hook-log.txt` (gitignored).
+
+| Event | Trigger | What it does |
+| --- | --- | --- |
+| `SessionStart` | Session starts, resumes, clears or compacts | Adds a project note for Droid: what the repo is, how to run the tests, and that the CSVs are generated. |
+| `PreToolUse` | `Execute`, `Create`, `Edit`, `ApplyPatch` | Blocks `rm -rf` and hand edits to `experiments*.csv` / `baseline*.csv` (exit 2 with a reason Droid sees). |
+| `PostToolUse` | `Create`, `Edit`, `ApplyPatch` on `bandit.js` | Runs `node tests.js` (or the JavaScriptCore fallback) and reports PASS to Droid, or blocks with the failing output. |
+| `Stop` | Droid finishes a turn | Logs the tool-call count and duration. Never blocks. |
+
+To turn them off locally, set `"hooksDisabled": true` under `hooks` in `.factory/settings.local.json`.
+
 ## Validation
 
 - **8 numerical checks passed:** synthetic bounds and preference differences, seed replay, both ε-Greedy branches, UCB1 exploration, analytical Beta moments, LinUCB coefficients and context-sensitive learning, uniform random, and paired chosen-action feedback and regret accounting.
