@@ -109,7 +109,7 @@
         counts[arm]++;
         wins[arm] += reward;
         total++;
-        if (id !== "context") return;
+        if (id !== "context" || reward === 0) return;
         // Sherman-Morrison update for (I + sum(x xᵀ))⁻¹.
         const matrix = inverse[arm], v = mv(matrix, x), denom = 1 + dot(x, v);
         for (let i = 0; i < D; i++) {
