@@ -1,0 +1,13 @@
+seed,policy,purchases,purchases_per_100,total_expected_regret
+7,random,560,28.00,284.07
+13,random,567,28.35,290.33
+21,random,607,30.35,278.96
+34,random,539,26.95,289.35
+42,random,564,28.20,280.78
+55,random,579,28.95,287.52
+89,random,563,28.15,289.51
+144,random,580,29.00,284.77
+233,random,575,28.75,286.58
+377,random,538,26.90,288.87
+610,random,590,29.50,281.95
+987,random,561,28.05,294.89

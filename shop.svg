@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 172" fill="none">
+  <path d="M12 151h294M26 157h269" stroke="#b6c5ad" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <ellipse cx="160" cy="151" rx="126" ry="10" fill="#ccd7bc"/>
+  <circle cx="241" cy="41" r="28" fill="#ecddad"/>
+  <path d="M37 46v16m-8-8h16m235 23v14m-7-7h14M60 22v8m-4-4h8" stroke="#73916d" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M78 91h163v59H78z" fill="#f7edce" stroke="#315b46" stroke-width="2"/>
+  <path d="M70 64h177l13 29H57l13-29Z" fill="#426c52" stroke="#315b46" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M92 65h21l-7 28H81l11-28Zm43 0h23v28h-26l3-28Zm46 0h23l9 28h-27l-5-28Zm44 0h21l13 28h-24l-10-28Z" fill="#f7edce"/>
+  <path d="M57 93h203v5a11 11 0 0 1-22 0 12 12 0 0 1-24 0 13 13 0 0 1-26 0 13 13 0 0 1-26 0 13 13 0 0 1-26 0 13 13 0 0 1-26 0 13 13 0 0 1-26 0 13 13 0 0 1-26 0v-5Z" fill="#426c52" stroke="#315b46" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M84 94h26v4a13 13 0 0 1-26 0v-4Zm52 0h26v4a13 13 0 0 1-26 0v-4Zm52 0h26v4a13 13 0 0 1-26 0v-4Zm50 0h22v4a11 11 0 0 1-22 0v-4Z" fill="#f7edce"/>
+  <path d="M98 42h121v22H98z" fill="#f6e8bd" stroke="#315b46" stroke-width="2" rx="3"/>
+  <text x="159" y="56" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="10" letter-spacing="1.4" fill="#315b46">GRANDMA’S</text>
+  <path d="M149 116h27v34h-27zM89 117h45v22H89zm101 0h40v22h-40z" fill="#b7caae" stroke="#315b46" stroke-width="2"/>
+  <path d="M111 117v22m99-22v22M98 126h9m-9 4h9m85 4h12m10-8h9m-9 4h9" stroke="#527c5c" stroke-linecap="round"/>
+  <circle cx="170" cy="134" r="1.6" fill="#315b46"/>
+  <path d="M145 150h36m-39 4h42" stroke="#315b46" stroke-width="2" stroke-linecap="round"/>
+  <path d="M62 139s-14-3-13-15c9 1 12 7 13 15Zm1 0s1-13 10-15c2 10-6 13-10 15Zm198 0s-13-3-12-15c9 1 11 7 12 15Zm1 0s1-13 10-15c2 10-6 13-10 15Z" fill="#76976a" stroke="#426c52"/>
+  <path d="M54 138h17l-3 13H57l-3-13Zm199 0h17l-3 13h-11l-3-13Z" fill="#c98460" stroke="#875444"/>
+</svg>

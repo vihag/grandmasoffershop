@@ -1,0 +1,6 @@
+policy,mean_purchases_per_100,min,max,mean_paired_delta_vs_random,mean_total_expected_regret
+random,28.43,26.90,30.35,0.00,286.46
+epsilon,29.02,26.40,31.15,0.59,276.62
+ucb,28.69,27.35,30.50,0.26,284.24
+thompson,28.82,26.95,30.30,0.39,286.12
+context,40.07,36.70,42.05,11.64,62.95

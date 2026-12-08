@@ -1,0 +1,2 @@
+policy,mean_purchases_per_100,min,max,mean_paired_delta_vs_random,mean_total_expected_regret
+random,28.43,26.90,30.35,0.00,286.46
