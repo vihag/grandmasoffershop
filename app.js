@@ -138,7 +138,7 @@
   $("reset-button").addEventListener("click", () => reset(`Shop reset to seed ${seed}.`));
   $("seed-form").addEventListener("submit", event => {
     event.preventDefault();
-    seed = $("seed").valueAsNumber;
+    seed = $("seed").valueAsNumber || seed;
     reset(`Seed ${seed} applied. Shop reset.`);
   });
   $("live-model").addEventListener("toggle", renderWeights);
