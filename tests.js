@@ -27,6 +27,29 @@ test("Duplicate policy IDs cannot silently collapse comparison entries", () => {
   }
 });
 
+test("Unknown symbols, objects, and sparse selections still fail with RangeError", () => {
+  const rejects = (create, message) => {
+    let error;
+    try { create(); } catch (caught) { error = caught; }
+    assert(error instanceof RangeError, `Expected RangeError, got ${error && error.name}`);
+    equal(error.message, message);
+  };
+  const symbol = Symbol("typo");
+  const nullToString = JSON.parse('{"toString":null}');
+  const throwingToString = { toString() { throw Error("toString should not be called"); } };
+  rejects(() => makePolicy(symbol, () => 0), "Unknown policy: Symbol(typo)");
+  rejects(() => makeRun(42, [symbol]), "Unknown policy: Symbol(typo)");
+  for (const [id, label] of [[nullToString, "object"], [throwingToString, "object"], [["random"], "object"],
+    [() => "random", "function"], [null, "null"], [7, "7"]]) {
+    rejects(() => makePolicy(id, () => 0), `Unknown policy: ${label}`);
+    rejects(() => makeRun(42, ["random", id]), `Unknown policy: ${label}`);
+  }
+  rejects(() => makeRun(42, [, "random"]), "Unknown policy: undefined");
+  rejects(() => makeRun(42, ["random", , "context"]), "Unknown policy: undefined");
+  rejects(() => makeRun(42, Array(2)), "Policy IDs must be unique");
+  rejects(() => makeRun(42, [, undefined]), "Policy IDs must be unique");
+});
+
 test("Valid subsets and reordered policies preserve each policy's seeded history", () => {
   const ids = POLICIES.map(policy => policy.id);
   const runs = [makeRun(42), makeRun(42, [...ids].reverse()), makeRun(42, ["context", "random"])];
