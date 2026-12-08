@@ -1,0 +1,49 @@
+{
+  "SessionStart": [
+    {
+      "matcher": "startup|resume|clear|compact",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python3 \"$(git rev-parse --show-toplevel 2>/dev/null || echo \"$FACTORY_PROJECT_DIR\")/.factory/hooks/session_start.py\"",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "matcher": "Execute|Create|Edit|ApplyPatch",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python3 \"$(git rev-parse --show-toplevel 2>/dev/null || echo \"$FACTORY_PROJECT_DIR\")/.factory/hooks/guard.py\"",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "Create|Edit|ApplyPatch",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python3 \"$(git rev-parse --show-toplevel 2>/dev/null || echo \"$FACTORY_PROJECT_DIR\")/.factory/hooks/post_edit_tests.py\"",
+          "timeout": 60
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python3 \"$(git rev-parse --show-toplevel 2>/dev/null || echo \"$FACTORY_PROJECT_DIR\")/.factory/hooks/stop_log.py\"",
+          "timeout": 10
+        }
+      ]
+    }
+  ]
+}
